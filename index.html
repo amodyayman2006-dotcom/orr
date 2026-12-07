@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Campus Cafeteria - SE Project</title>
+    <style>
+        /* CSS STYLING */
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --bg: #ecf0f1;
+            --text: #333;
+            --card-bg: #ffffff;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: var(--bg); color: var(--text); line-height: 1.6; }
+        
+        /* Header & Nav */
+        header { background: var(--primary); color: white; text-align: center; padding: 2rem 1rem; }
+        header h1 { font-size: 2.5rem; margin-bottom: 10px; }
+        header p { font-size: 1.2rem; color: #bdc3c7; }
+        .team-list { margin-top: 15px; font-weight: bold; color: #f1c40f; letter-spacing: 1px;}
+
+        nav { background: #1a252f; padding: 1rem; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
+        nav ul { display: flex; justify-content: center; list-style: none; flex-wrap: wrap; gap: 15px; }
+        nav ul li a { color: white; text-decoration: none; font-weight: bold; padding: 8px 15px; border-radius: 4px; transition: background 0.3s; cursor: pointer; }
+        nav ul li a:hover, nav ul li a.active { background: var(--secondary); }
+
+        /* Main Content */
+        .container { max-width: 1100px; margin: 2rem auto; padding: 0 20px; }
+        .section { background: var(--card-bg); padding: 2rem; margin-bottom: 2rem; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); display: none; }
+        .section.active { display: block; animation: fadeIn 0.5s ease-in-out; }
+        
+        h2 { color: var(--primary); border-bottom: 3px solid var(--secondary); padding-bottom: 10px; margin-bottom: 20px; }
+        h3 { color: var(--secondary); margin: 20px 0 10px; }
+        ul, ol { margin-left: 20px; margin-bottom: 15px; }
+        li { margin-bottom: 8px; }
+
+        /* Prototype Styles */
+        .proto-container { display: flex; gap: 20px; flex-wrap: wrap; }
+        .menu { flex: 2; display: grid; grid-template-columns: 1fr 1fr; gap: 15px; min-width: 300px;}
+        .menu-item { border: 1px solid #ddd; padding: 15px; border-radius: 8px; text-align: center; background: #f9f9f9; }
+        .menu-item h4 { color: var(--primary); }
+        .menu-item p { color: var(--accent); font-weight: bold; }
+        .menu-item button { background: var(--secondary); color: white; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; margin-top: 10px; transition: 0.2s; }
+        .menu-item button:hover { background: var(--primary); }
+        
+        .cart { flex: 1; background: #e8f4f8; padding: 20px; border-radius: 8px; min-width: 250px; height: fit-content;}
+        .cart h3 { margin-top: 0; color: var(--primary); }
+        #cart-items { list-style: none; margin: 0 0 15px 0; padding: 0; }
+        #cart-items li { border-bottom: 1px dashed #ccc; padding: 10px 0; display: flex; justify-content: space-between; }
+        .total { font-weight: bold; font-size: 1.2rem; border-top: 2px solid var(--primary); padding-top: 10px; }
+        .checkout-btn { width: 100%; background: var(--accent); color: white; border: none; padding: 10px; border-radius: 5px; font-size: 1rem; cursor: pointer; margin-top: 10px; font-weight: bold;}
+        
+        /* Tables */
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background: var(--primary); color: white; }
+        tr:nth-child(even) { background: #f2f2f2; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Smart Campus Cafeteria System</h1>
+        <p>Software Engineering Fundamentals - Project Portfolio</p>
+        <div class="team-list">Team: Khaled Taha | Ziad Farajalla | Ahmed Oraby | Mohamed Oraby</div>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a onclick="showSection('stage1')" class="active">Stage 1: Problem</a></li>
+            <li><a onclick="showSection('stage2')">Stage 2: Planning</a></li>
+            <li><a onclick="showSection('stage3')">Stage 3: Process & Team</a></li>
+            <li><a onclick="showSection('stage4')">Stage 4: Requirements</a></li>
+            <li><a onclick="showSection('stage5')">Stage 5: Design</a></li>
+            <li><a onclick="showSection('stage6')">Stage 6: Testing</a></li>
+            <li><a onclick="showSection('prototype')" style="background: var(--accent);">Live Prototype</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <!-- STAGE 1 -->
+        <div id="stage1" class="section active">
+            <h2>Stage 1: Introduction and Problem Definition</h2>
+            <h3>Problem Statement</h3>
+            <p>The university cafeteria experiences severe overcrowding during short break times. Students waste valuable time standing in long queues, which often causes them to be late for their next lectures. Additionally, cafeteria staff face pressure managing chaotic orders during peak hours.</p>
+            
+            <h3>Objectives</h3>
+            <ul>
+                <li>Develop a mobile/web application for students to browse the menu and pre-order food.</li>
+                <li>Reduce waiting times by implementing a "ready-for-pickup" notification system.</li>
+                <li>Allow cafeteria staff to manage incoming orders efficiently via a dashboard.</li>
+            </ul>
+
+            <h3>Scope & Stakeholders</h3>
+            <p><strong>Scope:</strong> The system is limited to Jadara University students and cafeteria staff. It includes menu browsing, ordering, and simulated payment.</p>
+            <p><strong>Stakeholders:</strong> Students (Primary Users), Cafeteria Staff (Secondary Users), University Administration.</p>
+        </div>
+
+        <!-- STAGE 2 -->
+        <div id="stage2" class="section">
+            <h2>Stage 2: Feasibility and Planning</h2>
+            <h3>Feasibility Study</h3>
+            <ul>
+                <li><strong>Technical:</strong> Highly feasible. The system will be built using standard web technologies (HTML/CSS/JS) and can be hosted on university servers.</li>
+                <li><strong>Economic:</strong> Low cost. No hardware required; students use their own smartphones. Development is done by the student team for free.</li>
+                <li><strong>Operational:</strong> Easy to use interface designed for quick adoption by both students and staff.</li>
+            </ul>
+            <h3>Project Schedule & Risks</h3>
+            <p><strong>Schedule:</strong> 12-week development cycle aligned with the university semester.</p>
+            <p><strong>Risks:</strong> 1. Team member availability due to other exams. 2. Internet connectivity issues in the cafeteria.</p>
+            <p><strong>Mitigation:</strong> Agile weekly meetings to track progress; designing a lightweight application that works on low bandwidth.</p>
+        </div>
+
+        <!-- STAGE 3 -->
+        <div id="stage3" class="section">
+            <h2>Stage 3: Process Model and Team Organization</h2>
+            <h3>Process Model: Agile (Scrum)</h3>
+            <p>We selected Agile because it allows us to adapt to changing requirements (e.g., adding new menu items during the semester) and delivers working software in short iterations (sprints).</p>
+            <h3>Team Roles</h3>
+            <table>
+                <tr><th>Name</th><th>Role</th><th>Responsibilities</th></tr>
+                <tr><td>Khaled Taha</td><td>Product Owner & Lead Developer</td><td>Defines project scope, manages the backlog, and oversees core coding.</td></tr>
+                <tr><td>Ziad Farajalla</td><td>Scrum Master & UI/UX</td><td>Organizes meetings, removes blockers, and designs the user interface.</td></tr>
+                <tr><td>Ahmed Oraby</td><td>Developer & Tester</td><td>Writes frontend code and conducts manual testing for bugs.</td></tr>
+                <tr><td>Mohamed Oraby</td><td>Analyst & Documenter</td><td>Handles requirement gathering, SRS documentation, and test plans.</td></tr>
+            </table>
+        </div>
+
+        <!-- STAGE 4 -->
+        <div id="stage4" class="section">
+            <h2>Stage 4: Requirements Elicitation and SRS</h2>
+            <h3>Elicitation Techniques Used</h3>
+            <p>We used <strong>Interviews</strong> with 2 cafeteria staff members and an <strong>Online Survey</strong> distributed to 30 students.</p>
+            <h3>Functional Requirements</h3>
+            <ul>
+                <li>FR1: The system shall allow students to create an account and log in.</li>
+                <li>FR2: The system shall display the daily menu with prices and availability.</li>
+                <li>FR3: The system shall allow students to add items to a cart and place an order.</li>
+                <li>FR4: The system shall generate a unique order number for the student.</li>
+                <li>FR5: The admin (cafeteria staff) shall be able to update menu items and mark orders as "Ready".</li>
+            </ul>
+            <h3>Non-Functional Requirements</h3>
+            <ul>
+                <li>NFR1 (Performance): The menu page must load in under 2 seconds.</li>
+                <li>NFR2 (Security): User passwords must be encrypted (hashed) in the database.</li>
+                <li>NFR3 (Usability): The UI must be mobile-responsive and support both Arabic and English.</li>
+            </ul>
+        </div>
+
+        <!-- STAGE 5 -->
+        <div id="stage5" class="section">
+            <h2>Stage 5: System Modeling (UML Design)</h2>
+            <p><em>(Note: In a real submission, insert actual images of your Draw.io UML diagrams here. Below are the descriptions.)</em></p>
+            
+            <h3>Use Case Diagram</h3>
+            <ul>
+                <li><strong>Actors:</strong> Student, Cafeteria Staff, Admin.</li>
+                <li><strong>Student Use Cases:</strong> Login, Browse Menu, Add to Cart, Checkout, View Order Status.</li>
+                <li><strong>Staff Use Cases:</strong> View Incoming Orders, Update Order Status.</li>
+                <li><strong>Admin Use Cases:</strong> Add/Remove Menu Items, Update Prices.</li>
+            </ul>
+
+            <h3>Class Diagram</h3>
+            <ul>
+                <li><strong>User (Abstract):</strong> id, name, email, password.</li>
+                <li><strong>Student (extends User):</strong> studentId, orderHistory.</li>
+                <li><strong>Staff (extends User):</strong> staffId, role.</li>
+                <li><strong>MenuItem:</strong> itemId, name, price, availability.</li>
+                <li><strong>Order:</strong> orderId, totalPrice, status, timestamp. (One Student can have Many Orders).</li>
+            </ul>
+        </div>
+
+        <!-- STAGE 6 -->
+        <div id="stage6" class="section">
+            <h2>Stage 6: Testing Strategy</h2>
+            <p>We will use <strong>Unit Testing</strong> for individual functions and <strong>User Acceptance Testing (UAT)</strong> with a small group of students.</p>
+            <h3>Sample Test Cases</h3>
+            <table>
+                <tr><th>ID</th><th>Test Description</th><th>Steps</th><th>Expected Result</th></tr>
+                <tr><td>TC-01</td><td>Add Item to Cart</td><td>Click "Add" on a menu item.</td><td>Item appears in cart and total price updates.</td></tr>
+                <tr><td>TC-02</td><td>Empty Checkout</td><td>Click "Checkout" with an empty cart.</td><td>System shows an error message (Cart is empty).</td></tr>
+                <tr><td>TC-03</td><td>Successful Checkout</td><td>Add items, click Checkout.</td><td>System confirms order and provides Order ID.</td></tr>
+            </table>
+        </div>
+
+        <!-- PROTOTYPE -->
+        <div id="prototype" class="section">
+            <h2>Interactive Prototype</h2>
+            <p>This is a functional front-end prototype demonstrating the core ordering process.</p>
+            <div class="proto-container">
+                <div class="menu">
+                    <div class="menu-item">
+                        <h4>Chicken Shawarma</h4>
+                        <p>2.50 JOD</p>
+                        <button onclick="addToCart('Chicken Shawarma', 2.50)">Add to Cart</button>
+                    </div>
+                    <div class="menu-item">
+                        <h4>Beef Burger Meal</h4>
+                        <p>4.00 JOD</p>
+                        <button onclick="addToCart('Beef Burger Meal', 4.00)">Add to Cart</button>
+                    </div>
+                    <div class="menu-item">
+                        <h4>Turkish Coffee</h4>
+                        <p>0.75 JOD</p>
+                        <button onclick="addToCart('Turkish Coffee', 0.75)">Add to Cart</button>
+                    </div>
+                    <div class="menu-item">
+                        <h4>Fresh Orange Juice</h4>
+                        <p>1.50 JOD</p>
+                        <button onclick="addToCart('Fresh Orange Juice', 1.50)">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="cart">
+                    <h3>Your Cart</h3>
+                    <ul id="cart-items"></ul>
+                    <div class="total" id="total-price">Total: 0.00 JOD</div>
+                    <button class="checkout-btn" onclick="checkout()">Checkout</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // JavaScript for Navigation
+        function showSection(id) {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+            // Remove active class from nav links
+            document.querySelectorAll('nav a').forEach(link => link.classList.remove('active'));
+            
+            // Show selected section
+            document.getElementById(id).classList.add('active');
+            // Highlight clicked nav link
+            event.target.classList.add('active');
+        }
+
+        // JavaScript for Prototype Logic
+        let cart = [];
+        let total = 0;
+
+        function addToCart(name, price) {
+            cart.push({ name, price });
+            total += price;
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const cartList = document.getElementById('cart-items');
+            const totalDisplay = document.getElementById('total-price');
+            
+            cartList.innerHTML = '';
+            cart.forEach((item, index) => {
+                const li = document.createElement('li');
+                li.innerHTML = `<span>${item.name}</span> <span>${item.price.toFixed(2)} JOD</span>`;
+                cartList.appendChild(li);
+            });
+
+            totalDisplay.innerText = `Total: ${total.toFixed(2)} JOD`;
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                alert("Your cart is empty! Please add items first.");
+            } else {
+                const orderId = "ORD-" + Math.floor(Math.random() * 10000);
+                alert(`Order Placed Successfully!\nOrder ID: ${orderId}\nTotal: ${total.toFixed(2)} JOD\n\nPlease proceed to the cafeteria for pickup.`);
+                cart = [];
+                total = 0;
+                updateCartUI();
+            }
+        }
+    </script>
+</body>
+</html>
